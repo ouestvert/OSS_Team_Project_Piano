@@ -62,9 +62,10 @@ void DrawRecording(){
 
 }
 
-void DrawPlaying(){
+void DrawPlayBack(){
     if(CurrentKey == 14){
-        DrawText("Play", 250, 0, 30, GREEN);
+        if(IsPlayback) DrawText("Play", 250, 0, 30, GREEN);
+    
     }
 }
 void DrawPianoUI(void)

@@ -4,7 +4,7 @@
 void DrawPianoUI(void);
 void UIInput(int key);
 void DrawRecording();
-void DrawPlaying();
+void DrawPlayBack();
 #endif
 #include "raylib.h"
 #ifndef UI_H
