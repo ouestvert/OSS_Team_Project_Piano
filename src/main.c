@@ -2,7 +2,7 @@
 #include "note_io.h"
 #include "ui.h"
 #include "recording.h"
-
+#include "audio_engine.h"
 
 int main(void)
 {
@@ -11,17 +11,23 @@ int main(void)
 
     InitAudioDevice();
     PianoSound();
-    
+    ReadWav();
     while (!WindowShouldClose()) 
-    {
-        int key = Keypress();
+    {   
+       
 
+        int key = Keypress();
+       
         
         UIInput(key);
         RecordingInput(key);
+        
+        
 
         BeginDrawing();
         ClearBackground(RAYWHITE);
+        DrawPianoUI();
+        DrawRecording();
         EndDrawing();
         
     }
