@@ -2,7 +2,7 @@
 #define UI_H
 
 void DrawPianoUI(void);
-void UIInput(int key);
+void UIInput(bool PressedKeys[Note_Count]);
 void DrawRecording();
 #endif
 #include "raylib.h"
@@ -10,6 +10,6 @@ void DrawRecording();
 #define UI_H
 
 
-void UIInput(int key);
+
 
 #endif

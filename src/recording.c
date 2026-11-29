@@ -1,6 +1,7 @@
 #include "raylib.h"
 #include "recording.h"
 
+
 int RecordingKey = -1;
 
 
@@ -18,9 +19,9 @@ void RecordingStart(void){
 void RecordingStop(void){
     isRecording = false;
 }
-void RecordingInput(int key)
+void RecordingInput(bool PressedKeys[Note_Count])
 {
-    RecordingKey = key;
+   
     
     if(!isRecording) return;
     if(noteCount >= MAX_NOTE) return;

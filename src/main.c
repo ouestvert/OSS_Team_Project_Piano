@@ -12,15 +12,18 @@ int main(void)
     InitAudioDevice();
     PianoSound();
     ReadWav();
+
+    bool PressedKeys[Note_Count]={false};
+
     while (!WindowShouldClose()) 
     {   
        
 
-        int key = Keypress();
+        int key = Keypress(PressedKeys);
        
         
-        UIInput(key);
-        RecordingInput(key);
+        UIInput(PressedKeys);
+        RecordingInput(PressedKeys, key);
         
         
 
