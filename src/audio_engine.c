@@ -4,6 +4,44 @@
 #include <string.h>
 #include <stdint.h>
 #include "note_io.h"
+#include <windows.h>      
+#include <objbase.h>      
+#include <mmdeviceapi.h>  
+#include <audioclient.h>  
+#include <mmreg.h>        
+
+
+
+
+
+
+
+
+void SetOutPutDevice(){
+    HRESULT hr = CoInitializeEx(NULL, COINIT_APARTMENTTHREADED);
+    if(hr!=0){
+        printf("Error: failed Set Com\n");
+        return;
+    }
+
+    IMMDeviceEnumerator *enumerator = NULL;
+    if(FAILED(CoCreateInstance(&CLSID_MMDeviceEnumerator,NULL,CLSCTX_ALL, &IID_IMMDeviceEnumerator, (void **)&enumerator))){
+        return;
+    }
+
+    IMMDevice *device =NULL;
+    BOOL found = SUCCEEDED(enumerator->lpVtbl->GetDefaultAudioEndpoint(enumerator, eRender, eConsole, &device));
+
+    enumerator->lpVtbl->Release(enumerator);
+
+    if (found) {
+        return device;
+    }
+
+    return NULL;
+}
+
+
 
 
 struct Wavfile{
