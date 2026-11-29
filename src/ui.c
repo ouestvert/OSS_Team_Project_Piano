@@ -43,7 +43,7 @@ static void DrawNoteGrid(void)
         DrawText(noteName[n], RX - 50, y + (RH - 14) / 2, 14, BLACK);
     }
 }
-
+// 서효성 작성
 void DrawRecording(){
     if(CurrentKey==13) {
             if(IsRecording()) {
