@@ -16,13 +16,16 @@ static const char *noteName[12] = { "C4", "C#4", "D4", "D#4", "E4", "F4", "F#4",
 static const int isSharp[12] = { 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 1, 0 };
 
 
-void UIInput(int key)
+void UIInput(bool PressedKeys[Note_Count], int key)
 {
     CurrentKey = key;
-    
-    if (key >= 0 && key < 13)       
+
+    for (int i = 0; i < Note_Count; i++)
     {
-        pressedUntil[key] = GetTime() + 0.2;
+        if (PressedKeys[i])
+        {
+            pressedUntil[i] = GetTime() + 0.2;
+        }
     }
 }
 

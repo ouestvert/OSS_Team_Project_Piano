@@ -1,14 +1,10 @@
 #ifndef UI_H
 #define UI_H
 
-void DrawPianoUI(void);
-void UIInput(int key);
-void DrawRecording();
-#endif
-#include "raylib.h"
-#ifndef UI_H
-#define UI_H
+#include "note_io.h"
 
-void UIInput(int key);
+void DrawPianoUI(void);
+void UIInput(bool PressedKeys[Note_Count], int key);
+void DrawRecording(void);
 
 #endif
