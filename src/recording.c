@@ -19,9 +19,9 @@ void RecordingStart(void){
 void RecordingStop(void){
     isRecording = false;
 }
-void RecordingInput(bool PressedKeys[Note_Count])
+void RecordingInput(int key)
 {
-   
+    RecordingKey = key;
     
     if(!isRecording) return;
     if(noteCount >= MAX_NOTE) return;
