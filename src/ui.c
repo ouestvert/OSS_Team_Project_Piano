@@ -14,11 +14,14 @@ static const int blackNote[7] = { 1, 3, -1, 6, 8, 10, -1 };
 static const char *whiteName[7]={"C", "D", "E", "F", "G", "A", "B"};
 static const char *noteName[12] = { "C4", "C#4", "D4", "D#4", "E4", "F4", "F#4", "G4", "G#4", "A4", "A#4", "B4" };
 static const int isSharp[12] = { 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 1, 0 };
-<<<<<<< HEAD
-
-=======
 static bool showHelp = false;
->>>>>>> parent of 7581381 (help ui에 작성할 도움말문장 배열을 추가하였음)
+static const char *helpText[4] = {
+    "R : Start / Stop recording",
+    "A S D F G H J : White keys",
+    "W E T Y U : Black keys",
+    "F1 : Close this help"
+};
+
 
 void UIInput(bool PressedKeys[Note_Count], int key)
 {
@@ -70,8 +73,6 @@ void DrawRecording(){
 }
 
 
-<<<<<<< HEAD
-=======
 static void DrawHelp(void)
 {
     if (IsKeyPressed(KEY_F1))
@@ -86,11 +87,15 @@ static void DrawHelp(void)
 
     DrawRectangle(0, 0, GetScreenWidth(), GetScreenHeight(), WHITE);
     DrawText("Help", 100, 80, 40, BLACK);
+
+        for (int i = 0; i < 4; i++)
+    {
+        DrawText(helpText[i], 100, 160 + i * 50, 28, BLACK);
+    }
 }
 
 
 
->>>>>>> parent of 7581381 (help ui에 작성할 도움말문장 배열을 추가하였음)
 void DrawPianoUI(void)
 {
     DrawNoteGrid();
