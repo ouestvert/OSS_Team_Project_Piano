@@ -124,7 +124,7 @@ int Keypress(bool PressedKeys[Note_Count])
     }
     if(IsKeyPressed(KEY_R))
     {
-      return 13;  //얘도 배열에 넣게 배열 확장
+      PressedKeys[13]=true;
     }
    
 
