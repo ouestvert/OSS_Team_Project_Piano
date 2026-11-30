@@ -21,6 +21,7 @@ int main(void)
         
         UIInput(key);
         RecordingInput(key);
+        PlayBackUpdate();
         
         
 
