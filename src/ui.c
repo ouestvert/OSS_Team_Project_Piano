@@ -22,6 +22,7 @@ static const char *helpText[4] = {
     "F1 : Close this help"
 };
 
+
 void UIInput(bool PressedKeys[Note_Count], int key)
 {
     CurrentKey = key;
@@ -141,4 +142,5 @@ void DrawPianoUI(void)
             DrawRectangle(x, startY, blackWidth, blackHeight, blackColor);
         }
     }
+    DrawHelp();
 }
