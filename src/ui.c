@@ -6,6 +6,8 @@
 #define RW 560
 #define RH 28
 
+//함수 인자 바꿔야 함
+
 int CurrentKey = -1;
 
 static double pressedUntil[13] = { 0 };                
@@ -16,9 +18,10 @@ static const char *noteName[12] = { "C4", "C#4", "D4", "D#4", "E4", "F4", "F#4",
 static const int isSharp[12] = { 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 1, 0 };
 
 
-void UIInput(bool PressedKeys[Note_Count], int key)
+void UIInput(bool PressedKeys[Key_Count])
 {
-    CurrentKey = key;
+    CurrentKey = PressedKeys[13] ? 13 : -1;
+
 
     for (int i = 0; i < Note_Count; i++)
     {
