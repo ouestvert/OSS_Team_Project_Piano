@@ -4,6 +4,7 @@
 #include "raylib.h"
 
 #define Note_Count 13
+#define Key_Count (Note_Count+1)
 
 extern Sound Note[Note_Count];
 

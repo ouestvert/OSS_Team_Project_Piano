@@ -26,13 +26,16 @@ static const char *helpText[4] = {
 
 void UIInput(bool PressedKeys[Key_Count])
 {
-    CurrentKey = PressedKeys[13] ? 13 : -1;
+   
+    if (PressedKeys[13]) {
+        CurrentKey = 13;
+    } else {
+        CurrentKey = -1;
+    }   
 
 
-    for (int i = 0; i < Note_Count; i++)
-    {
-        if (PressedKeys[i])
-        {
+    for (int i = 0; i < Note_Count; i++) {
+        if (PressedKeys[i]) {
             pressedUntil[i] = GetTime() + 0.2;
         }
     }

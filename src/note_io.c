@@ -1,7 +1,7 @@
 #include "raylib.h"
 #include "note_io.h"
 #define Note_Count 13
-
+#define Key_Count (Note_Count+1)
 char NotePaths[Note_Count][50];
 Sound Note[Note_Count];
 
@@ -41,9 +41,9 @@ int PianoSound(void)
 
 };
 
-int Keypress(bool PressedKeys[Note_Count])
+int Keypress(bool PressedKeys[Key_Count])
 {
-    for (int i = 0; i < Note_Count; i++)
+    for (int i = 0; i < Key_Count; i++)
     {
         PressedKeys[i] = false;
     }

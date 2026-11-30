@@ -4,7 +4,7 @@
 #include "note_io.h"
 
 void DrawPianoUI(void);
-void UIInput(bool PressedKeys[Note_Count], int key);
+void UIInput(bool PressedKeys[Note_Count]);
 void DrawRecording(void);
 
 #endif
