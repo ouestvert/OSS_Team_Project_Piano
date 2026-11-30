@@ -22,7 +22,6 @@ static const char *helpText[4] = {
     "F1 : Close this help"
 };
 
-
 void UIInput(bool PressedKeys[Note_Count], int key)
 {
     CurrentKey = key;
@@ -87,7 +86,6 @@ static void DrawHelp(void)
 
     DrawRectangle(0, 0, GetScreenWidth(), GetScreenHeight(), WHITE);
     DrawText("Help", 100, 80, 40, BLACK);
-
         for (int i = 0; i < 4; i++)
     {
         DrawText(helpText[i], 100, 160 + i * 50, 28, BLACK);
