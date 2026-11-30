@@ -6,6 +6,8 @@
 #define RW 560
 #define RH 28
 
+//함수 인자 바꿔야 함
+
 int CurrentKey = -1;
 
 static double pressedUntil[13] = { 0 };                
@@ -22,10 +24,10 @@ static const char *helpText[4] = {
     "F1 : Close this help"
 };
 
-
-void UIInput(bool PressedKeys[Note_Count], int key)
+void UIInput(bool PressedKeys[Key_Count])
 {
-    CurrentKey = key;
+    CurrentKey = PressedKeys[13] ? 13 : -1;
+
 
     for (int i = 0; i < Note_Count; i++)
     {
