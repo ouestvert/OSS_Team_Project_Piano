@@ -144,4 +144,5 @@ void DrawPianoUI(void)
             DrawRectangle(x, startY, blackWidth, blackHeight, blackColor);
         }
     }
+    DrawHelp();
 }
