@@ -8,21 +8,29 @@ int main(void)
 {
     InitWindow(1000, 600, "Team Piano - raylib Test");
     SetTargetFPS(60);
+    
 
     InitAudioDevice();
     PianoSound();
     ReadWav();
+
+    bool PressedKeys[Key_Count]={false};
+
     while (!WindowShouldClose()) 
     {   
        
 
-        int key = Keypress();
+        int key = Keypress(PressedKeys);
        
         
-        UIInput(key);
-        RecordingInput(key);
-        PlayBackUpdate();
-        
+        UIInput(PressedKeys);
+        for (int i = 0; i < Note_Count; i++)
+        {
+            if (PressedKeys[i])
+            {
+                RecordingInput(i);
+            }
+        }
         
 
         BeginDrawing();

@@ -10,6 +10,8 @@ void DrawPlayBack();
 #ifndef UI_H
 #define UI_H
 
-void UIInput(int key);
+void DrawPianoUI(void);
+void UIInput(bool PressedKeys[Note_Count]);
+void DrawRecording(void);
 
 #endif
