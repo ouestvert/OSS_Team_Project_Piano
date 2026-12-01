@@ -124,11 +124,11 @@ int Keypress(bool PressedKeys[Key_Count])
     }
     if(IsKeyPressed(KEY_R))
     {
-      PressedKeys[13]=true;
+      key=13;
     }
    if(IsKeyPressed(KEY_P)){
         PressedKeys[14] = true;
    }
 
-    return -1;
+    return key;
 }
