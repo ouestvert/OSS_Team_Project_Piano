@@ -4,7 +4,57 @@
 #include <string.h>
 #include <stdint.h>
 #include "note_io.h"
+#include <windows.h>      
+#include <objbase.h>      
+#include <mmdeviceapi.h>  
+#include <audioclient.h>  
+#include <mmreg.h>        
 
+
+
+void SetOutPutDevice(){
+    HRESULT hr = CoInitializeEx(NULL, COINIT_APARTMENTTHREADED);
+    if(hr!=0){
+        printf("Error: failed Set Com\n");
+        return;
+    }
+
+    IMMDeviceEnumerator *enumerator = NULL;
+    if(FAILED(CoCreateInstance(&CLSID_MMDeviceEnumerator,NULL,CLSCTX_ALL, &IID_IMMDeviceEnumerator, (void **)&enumerator))){
+        return;
+    }
+
+    IMMDevice *device =NULL;
+    BOOL found = SUCCEEDED(enumerator->lpVtbl->GetDefaultAudioEndpoint(enumerator, eRender, eConsole, &device));
+
+    enumerator->lpVtbl->Release(enumerator);
+
+    if (found) {
+        return device;
+    }
+
+    return NULL;
+}
+
+void CleanWASAPI(char *ERRORTEXT, HRESULT hr, WAVEFORMATEX *waveFormat){
+    printf("%s failed\n", ERRORTEXT);
+    CoTaskMemFree(waveFormat);
+
+    if (renderClient != NULL) {
+        renderClient->lpVtbl->Release(renderClient);
+        renderClient = NULL;
+    }
+
+    if (audioClient != NULL) {
+        audioClient->lpVtbl->Release(audioClient);
+        audioClient = NULL;
+    }
+
+    bufferFrameCount = 0;
+
+
+
+}
 
 struct Wavfile{
     char ChunkID[4];
@@ -25,6 +75,69 @@ struct Wavfile{
 } Result[13];
 
 static float final[24000];
+
+static IAudioClient *audioClient = NULL;
+static IAudioRenderClient *renderClient = NULL;
+static UINT32 bufferFrameCount = 0;
+
+
+void WASAPIStartOutPut(IMMDevice *device){
+
+    if(device == NULL||audioClient != NULL||renderClient != NULL){
+        printf("Error: Invalid device or already started\n");
+        return;
+    }
+
+    WAVEFORMATEX *waveFormat = NULL;
+    BYTE *TestBuffer = NULL;
+
+    HRESULT hr = device->lpVtbl->Activate(device, &IID_IAudioClient, CLSCTX_ALL, NULL, (void**)&audioClient);
+    if(FAILED(hr)){
+        CleanWASAPI("Activate", hr, waveFormat);
+        return;
+    }
+
+    hr = audioClient->lpVtbl->GetMixFormat(audioClient, &waveFormat);
+    if(FAILED(hr)){
+        CleanWASAPI("GetMixFormat", hr, waveFormat);
+        return;
+    }
+    hr = audioClient->lpVtbl->Initialize(audioClient, AUDCLNT_SHAREMODE_SHARED, 0, 0, 0, waveFormat, NULL);
+    if(FAILED(hr)){
+        CleanWASAPI("Initialize", hr, waveFormat);
+        return;
+    }
+    hr = audioClient->lpVtbl->GetBufferSize(audioClient, &bufferFrameCount);
+    if(FAILED(hr)){
+        CleanWASAPI("GetBufferSize", hr, waveFormat);
+        return;
+    }
+    hr = audioClient->lpVtbl->GetService(audioClient, &IID_IAudioRenderClient, (void**)&renderClient);
+    if(FAILED(hr)){
+        CleanWASAPI("GetService", hr, waveFormat);
+        return;
+    }
+
+    hr = renderClient->lpVtbl->GetBuffer(renderClient, bufferFrameCount, &TestBuffer);
+    if(FAILED(hr)){
+        CleanWASAPI("GetBuffer", hr, waveFormat);
+        return;
+    }
+    hr = renderClient->lpVtbl->ReleaseBuffer(renderClient, bufferFrameCount, TestBuffer);
+    if(FAILED(hr)){
+        CleanWASAPI("ReleaseBuffer", hr, waveFormat);
+        return;
+    }
+    hr = audioClient->lpVtbl->Start(audioClient);
+    if(FAILED(hr)){
+        CleanWASAPI("Start", hr, waveFormat);
+        return;
+    }
+    CoTaskMemFree(waveFormat);
+    printf("WASAPI started successfully\n");
+}
+  
+
 
 
 int Little(char data[], int size){
@@ -216,33 +329,20 @@ int32_t notePos[13] = {0};
 //임시 키 
 int keys[13] = {KEY_A, KEY_W, KEY_S, KEY_E, KEY_D, KEY_F, KEY_T, KEY_G, KEY_Y, KEY_H, KEY_U, KEY_J, KEY_K};
 
-float NoteDelieve(int i, int R){
+void NoteDelieve(int i, float* left, float* right){
 
-    if (IsKeyDown(keys[i]) && notePos[i] < Result[i].SampleSize) {
-        return Result[i].Samples[notePos[i]++];
+    if (IsKeyDown(keys[i]) && notePos[i] < Result[i].SampleSize/2) {
+        int32_t TransPos = notePos[i]*2;
+        *left += Result[i].Samples[TransPos];
+        *right += Result[i].Samples[TransPos + 1];
+        notePos[i]++;
     }
-    else if(R==1&&IsKeyDown(keys[i]) && notePos[i] < Result[i].SampleSize){
-
-        return Result[i].Samples[notePos[i]++];
-
-    }
-    else return 0.0f;
+    else {
+        *left += 0.0f;
+        *right += 0.0f;
+    };
     
 }
-// 각각의 음들
-// float C4(void) {return NoteDelieve(0);}
-// float CSharp4(void) {return NoteDelieve(1);}
-// float D4(void) {return NoteDelieve(2);}
-// float DSharp4(void) {return NoteDelieve(3);}
-// float E4(void) {return NoteDelieve(4);}
-// float F4(void) {return NoteDelieve(5);}
-// float FSharp4(void) {return NoteDelieve(6);}
-// float G4(void) {return NoteDelieve(7);}
-// float GSharp4(void){return NoteDelieve(8);}
-// float A4(void){return NoteDelieve(9);}
-// float ASharp4(void){return NoteDelieve(10);}
-// float B4(void){return NoteDelieve(11);}
-// float C5(void){return NoteDelieve(12);}
 
 void UpdateInput(){
     
@@ -261,15 +361,21 @@ void SumNote(){
     int32_t i=0;
     for(i=0; i<24000/*0.5초에 요구되는 샘플 수 임시 값임*/; i++)    {
         UpdateInput();
-        float mix=0;
+        float leftmix=0;
+        float rightmix=0;
         for(int j=0; j<12; j++){
-            mix+=NoteDelieve(j, 0);
+            NoteDelieve(j, &leftmix, &rightmix);
         }
-        mix = mix*0.95f;
-        if(mix>1.0f) mix = 1.0;
-        if(mix<-1.0f) mix = -1.0;
+        leftmix = leftmix*0.95f;
+        rightmix = rightmix*0.95f;
 
-        final[i] = mix;
+        if(leftmix>1.0f) leftmix = 1.0;
+        if(leftmix<-1.0f) leftmix = -1.0;
+        if(rightmix>1.0f) rightmix = 1.0;
+        if(rightmix<-1.0f) rightmix = -1.0;
+
+        final[i*2] = leftmix;
+        final[i*2 + 1] = rightmix;
 
     }
 }
