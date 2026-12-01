@@ -120,15 +120,13 @@ int Keypress(bool PressedKeys[Key_Count])
     {
             PressedKeys[12]=true;
             PlaySound(Note[12]);
-
     }
-    if(IsKeyPressed(KEY_R))
-    {
-      key=13;
+    if (IsKeyPressed(KEY_R)) {
+        PressedKeys[13] = true;
     }
-   if(IsKeyPressed(KEY_P)){
+    if (IsKeyPressed(KEY_P)) {
         PressedKeys[14] = true;
-   }
+        }
 
-    return key;
+        return -1;
 }

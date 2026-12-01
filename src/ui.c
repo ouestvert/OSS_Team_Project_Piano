@@ -23,7 +23,7 @@ static const char *helpText[4] = {
     "F1 : Close this help"
 };
 
-void UIInput(bool PressedKeys[Note_Count], int key)
+void UIInput(bool PressedKeys[Key_Count])
 {
    
     if (PressedKeys[13]) {
@@ -62,10 +62,7 @@ static void DrawNoteGrid(void)
 void DrawRecording(){
     if(IsRecording())  DrawText("Recording", 100 , 0, 30, RED);
 
-    if (IsRecording())
-    {
-        DrawText("Recording", 10, 10, 40, BLACK);
-    }
+   
 }
 void DrawPlayBack(){
      if(IsPlayBack()) DrawText("Playing", 250, 0, 30, GREEN);
