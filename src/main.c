@@ -13,7 +13,7 @@ int main(void)
     InitAudioDevice();
     PianoSound();
     ReadWav();
-
+    WASAPIStartOutput();
     bool PressedKeys[Note_Count]={false};
 
     while (!WindowShouldClose()) 
