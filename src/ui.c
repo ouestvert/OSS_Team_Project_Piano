@@ -1,7 +1,7 @@
 #include "raylib.h"
 #include "ui.h"
 #include "recording.h"
-
+#include "note_io.h"
 #define RX 220
 #define RY 60
 #define RW 560
@@ -25,12 +25,17 @@ static const char *helpText[4] = {
 
 void UIInput(bool PressedKeys[Note_Count], int key)
 {
-    CurrentKey = key;
+   
+    if (PressedKeys[13]) {
+        if(IsRecording()) RecordingStop();
+        else RecordingStart();
+    }   
+    if (PressedKeys[14]){
+        PlayBackStart();
+    }
 
-    for (int i = 0; i < Note_Count; i++)
-    {
-        if (PressedKeys[i])
-        {
+    for (int i = 0; i < Note_Count; i++) {
+        if (PressedKeys[i]) {
             pressedUntil[i] = GetTime() + 0.2;
         }
     }
@@ -54,24 +59,16 @@ static void DrawNoteGrid(void)
     }
 }
 
-void DrawRecording(void)
-{
-    if (CurrentKey == 13)
-    {
-        if (IsRecording())
-        {
-            RecordingStop();
-        }
-        else
-        {
-            RecordingStart();
-        }
-    }
+void DrawRecording(){
+    if(IsRecording())  DrawText("Recording", 100 , 0, 30, RED);
 
     if (IsRecording())
     {
         DrawText("Recording", 10, 10, 40, BLACK);
     }
+}
+void DrawPlayBack(){
+     if(IsPlayBack()) DrawText("Playing", 250, 0, 30, GREEN);
 }
 
 static void DrawHelp(void)

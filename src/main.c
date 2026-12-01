@@ -3,7 +3,7 @@
 #include "ui.h"
 #include "recording.h"
 #include "audio_engine.h"
-
+#include "WASAPI.h"
 int main(void)
 {
     InitWindow(1000, 600, "Team Piano - raylib Test");
@@ -13,8 +13,8 @@ int main(void)
     InitAudioDevice();
     PianoSound();
     ReadWav();
-
-    bool PressedKeys[Note_Count]={false};
+    WASAPIStartOutPut(SetOutPutDevice());
+    bool PressedKeys[Key_Count]={false};
 
     while (!WindowShouldClose()) 
     {   
@@ -23,7 +23,7 @@ int main(void)
         int key = Keypress(PressedKeys);
        
         
-        UIInput(PressedKeys, key);
+        UIInput(PressedKeys);
         for (int i = 0; i < Note_Count; i++)
         {
             if (PressedKeys[i])
@@ -37,6 +37,8 @@ int main(void)
         ClearBackground(RAYWHITE);
         DrawPianoUI();
         DrawRecording();
+        DrawPlayBack();
+        PlayBackUpdate();
         EndDrawing();
         
     }
