@@ -1,19 +1,18 @@
 #include "raylib.h"
 #include "ui.h"
 #include "recording.h"
+
 #define RX 220
 #define RY 60
 #define RW 560
 #define RH 28
 
-//함수 인자 바꿔야 함
-
 int CurrentKey = -1;
 
-static double pressedUntil[13] = { 0 };                
-static const int whiteNote[7] = { 0, 2, 4, 5, 7, 9, 11 }; 
+static double pressedUntil[13] = { 0 };
+static const int whiteNote[7] = { 0, 2, 4, 5, 7, 9, 11 };
 static const int blackNote[7] = { 1, 3, -1, 6, 8, 10, -1 };
-static const char *whiteName[7]={"C", "D", "E", "F", "G", "A", "B"};
+static const char *whiteName[7] = { "C", "D", "E", "F", "G", "A", "B" };
 static const char *noteName[12] = { "C4", "C#4", "D4", "D#4", "E4", "F4", "F#4", "G4", "G#4", "A4", "A#4", "B4" };
 static const int isSharp[12] = { 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 1, 0 };
 static bool showHelp = false;
@@ -24,10 +23,9 @@ static const char *helpText[4] = {
     "F1 : Close this help"
 };
 
-void UIInput(bool PressedKeys[Key_Count])
+void UIInput(bool PressedKeys[Note_Count], int key)
 {
-    CurrentKey = PressedKeys[13] ? 13 : -1;
-
+    CurrentKey = key;
 
     for (int i = 0; i < Note_Count; i++)
     {
@@ -38,7 +36,7 @@ void UIInput(bool PressedKeys[Key_Count])
     }
 }
 
-static void DrawNoteGrid(void)                                                
+static void DrawNoteGrid(void)
 {
     for (int n = 0; n < 12; n++)
     {
@@ -55,25 +53,26 @@ static void DrawNoteGrid(void)
         DrawText(noteName[n], RX - 50, y + (RH - 14) / 2, 14, BLACK);
     }
 }
-// 서효성 작성
-void DrawRecording(){
-    if(CurrentKey==13) {
-            if(IsRecording()) {
-                RecordingStop();
-                
-            }
-            else {
-                RecordingStart();
-                
-            }
-            
+
+void DrawRecording(void)
+{
+    if (CurrentKey == 13)
+    {
+        if (IsRecording())
+        {
+            RecordingStop();
+        }
+        else
+        {
+            RecordingStart();
+        }
     }
-    if(IsRecording())  DrawText("Recording", 10 , 10, 40, BLACK);
 
-
-
+    if (IsRecording())
+    {
+        DrawText("Recording", 10, 10, 40, BLACK);
+    }
 }
-
 
 static void DrawHelp(void)
 {
@@ -89,18 +88,15 @@ static void DrawHelp(void)
 
     DrawRectangle(0, 0, GetScreenWidth(), GetScreenHeight(), WHITE);
     DrawText("Help", 100, 80, 40, BLACK);
-        for (int i = 0; i < 4; i++)
+    for (int i = 0; i < 4; i++)
     {
         DrawText(helpText[i], 100, 160 + i * 50, 28, BLACK);
     }
 }
 
-
-
 void DrawPianoUI(void)
 {
     DrawNoteGrid();
-
 
     int startX = RX;
     int startY = 400;
@@ -111,19 +107,17 @@ void DrawPianoUI(void)
     {
         int x = startX + i * keyWidth;
 
-        Color keyColor = WHITE;                        
+        Color keyColor = WHITE;
         if (GetTime() < pressedUntil[whiteNote[i]])
         {
             keyColor = SKYBLUE;
         }
 
-        DrawRectangle(x, startY, keyWidth, keyHeight, keyColor); 
+        DrawRectangle(x, startY, keyWidth, keyHeight, keyColor);
         DrawRectangleLines(x, startY, keyWidth, keyHeight, BLACK);
-        
-        
+
         int textWidth = MeasureText(whiteName[i], 24);
         DrawText(whiteName[i], x + (keyWidth - textWidth) / 2, startY + keyHeight - 40, 24, BLACK);
-   
     }
 
     int blackWidth = 40;
@@ -144,5 +138,6 @@ void DrawPianoUI(void)
             DrawRectangle(x, startY, blackWidth, blackHeight, blackColor);
         }
     }
+
     DrawHelp();
 }
