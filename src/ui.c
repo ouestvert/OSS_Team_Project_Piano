@@ -1,6 +1,7 @@
 #include "raylib.h"
 #include "ui.h"
 #include "recording.h"
+#include "note_io.h"
 #define RX 220
 #define RY 60
 #define RW 560
