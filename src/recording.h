@@ -15,7 +15,14 @@ typedef struct {
 void RecordingInput(int key);
 void RecordingStart(void);
 void RecordingStop(void);
+
+void PlayBackStart(void);
+void PlayBackUpdate(void);
+void PlayBackStop(void);
+
 bool IsRecording(void);
+bool IsPlayback(void);
+
 int RecordingGetCount(void);
 
 #endif

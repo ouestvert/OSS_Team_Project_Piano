@@ -37,6 +37,7 @@ int main(void)
         ClearBackground(RAYWHITE);
         DrawPianoUI();
         DrawRecording();
+        DrawPlayBack();
         EndDrawing();
         
     }

@@ -39,23 +39,23 @@ void UIInput(bool PressedKeys[Key_Count])
             pressedUntil[i] = GetTime() + 0.2;
         }
     }
-}
 
-static void DrawNoteGrid(void)                                                
-{
-    for (int n = 0; n < 12; n++)
+    static void DrawNoteGrid(void)                                                
     {
-        int y = RY + (11 - n) * RH;
-
-        Color rowColor = WHITE;
-        if (isSharp[n])
+        for (int n = 0; n < 12; n++)
         {
-            rowColor = LIGHTGRAY;
-        }
+            int y = RY + (11 - n) * RH;
 
-        DrawRectangle(RX, y, RW, RH, rowColor);
-        DrawRectangleLines(RX, y, RW, RH, GRAY);
-        DrawText(noteName[n], RX - 50, y + (RH - 14) / 2, 14, BLACK);
+            Color rowColor = WHITE;
+            if (isSharp[n])
+            {
+                rowColor = LIGHTGRAY;
+            }
+
+            DrawRectangle(RX, y, RW, RH, rowColor);
+            DrawRectangleLines(RX, y, RW, RH, GRAY);
+            DrawText(noteName[n], RX - 50, y + (RH - 14) / 2, 14, BLACK);
+        }
     }
 }
 // 서효성 작성
@@ -64,19 +64,20 @@ void DrawRecording(){
             if(IsRecording()) {
                 RecordingStop();
                 
-            }
-            else {
-                RecordingStart();
-                
-            }
-            
+        }
+        if(IsRecording())  DrawText("Record", 100 , 0, 30, RED);
+
+
+
     }
-    if(IsRecording())  DrawText("Recording", 10 , 10, 40, BLACK);
 
-
-
-}
-
+    void DrawPlayBack(){
+       
+         if(IsPlayback()) DrawText("Playing", 250, 0, 30, GREEN);
+    }
+    void DrawPianoUI(void)
+    {
+        DrawNoteGrid();
 
 static void DrawHelp(void)
 {
@@ -104,47 +105,47 @@ void DrawPianoUI(void)
 {
     DrawNoteGrid();
 
+        int startX = RX;
+        int startY = 400;
+        int keyWidth = 80;
+        int keyHeight = 200;
 
-    int startX = RX;
-    int startY = 400;
-    int keyWidth = 80;
-    int keyHeight = 200;
-
-    for (int i = 0; i < 7; i++)
-    {
-        int x = startX + i * keyWidth;
-
-        Color keyColor = WHITE;                        
-        if (GetTime() < pressedUntil[whiteNote[i]])
+        for (int i = 0; i < 7; i++)
         {
-            keyColor = SKYBLUE;
-        }
+            int x = startX + i * keyWidth;
 
-        DrawRectangle(x, startY, keyWidth, keyHeight, keyColor); 
-        DrawRectangleLines(x, startY, keyWidth, keyHeight, BLACK);
-        
-        
-        int textWidth = MeasureText(whiteName[i], 24);
-        DrawText(whiteName[i], x + (keyWidth - textWidth) / 2, startY + keyHeight - 40, 24, BLACK);
-   
-    }
-
-    int blackWidth = 40;
-    int blackHeight = 100;
-
-    for (int i = 0; i < 7; i++)
-    {
-        if (blackNote[i] != -1)
-        {
-            int x = startX + (i + 1) * keyWidth - blackWidth / 2;
-
-            Color blackColor = BLACK;
-            if (GetTime() < pressedUntil[blackNote[i]])
+            Color keyColor = WHITE;                        
+            if (GetTime() < pressedUntil[whiteNote[i]])
             {
-                blackColor = BLUE;
+                keyColor = SKYBLUE;
             }
 
-            DrawRectangle(x, startY, blackWidth, blackHeight, blackColor);
+            DrawRectangle(x, startY, keyWidth, keyHeight, keyColor); 
+            DrawRectangleLines(x, startY, keyWidth, keyHeight, BLACK);
+            
+            
+            int textWidth = MeasureText(whiteName[i], 24);
+            DrawText(whiteName[i], x + (keyWidth - textWidth) / 2, startY + keyHeight - 40, 24, BLACK);
+    
+        }
+
+        int blackWidth = 40;
+        int blackHeight = 100;
+
+        for (int i = 0; i < 7; i++)
+        {
+            if (blackNote[i] != -1)
+            {
+                int x = startX + (i + 1) * keyWidth - blackWidth / 2;
+
+                Color blackColor = BLACK;
+                if (GetTime() < pressedUntil[blackNote[i]])
+                {
+                    blackColor = BLUE;
+                }
+
+                DrawRectangle(x, startY, blackWidth, blackHeight, blackColor);
+            }
         }
     }
     DrawHelp();

@@ -126,7 +126,9 @@ int Keypress(bool PressedKeys[Key_Count])
     {
       PressedKeys[13]=true;
     }
-   
+    if(IsKeyPressed(KEY_P)){
+        return 14;
+    }
 
     return -1;
 }
