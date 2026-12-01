@@ -344,7 +344,7 @@ void NoteDelieve(int i, float* left, float* right){
     
 }
 
-int UpdateInput(){
+void UpdateInput(){
     
     int i = 0;
     
@@ -357,7 +357,7 @@ int UpdateInput(){
 }
 
 
-float SumNote(){
+void SumNote(){
     int32_t i=0;
     for(i=0; i<24000/*0.5초에 요구되는 샘플 수 임시 값임*/; i++)    {
         UpdateInput();

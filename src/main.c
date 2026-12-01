@@ -23,7 +23,7 @@ int main(void)
         int key = Keypress(PressedKeys);
        
         
-        UIInput(PressedKeys, key);
+        UIInput(PressedKeys);
         for (int i = 0; i < Note_Count; i++)
         {
             if (PressedKeys[i])
