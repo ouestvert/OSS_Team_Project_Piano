@@ -29,11 +29,12 @@ void UIInput(bool PressedKeys[Key_Count])
 {
    
     if (PressedKeys[13]) {
-        CurrentKey = 13;
-    } else {
-        CurrentKey = -1;
+        if(IsRecording()) RecordingStop();
+        else RecordingStart();
     }   
-
+    if (PressedKeys[14]){
+        PlayBackStart();
+    }
 
     for (int i = 0; i < Note_Count; i++) {
         if (PressedKeys[i]) {
@@ -59,23 +60,13 @@ static void DrawNoteGrid(void)
         DrawText(noteName[n], RX - 50, y + (RH - 14) / 2, 14, BLACK);
     }
 }
-// 서효성 작성
+
 void DrawRecording(){
-    if(CurrentKey==13) {
-            if(IsRecording()) {
-                RecordingStop();
-                
-            }
-            else {
-                RecordingStart();
-                
-            }
-            
-    }
-    if(IsRecording())  DrawText("Recording", 10 , 10, 40, BLACK);
+    if(IsRecording())  DrawText("Recording", 100 , 0, 30, RED);
 
-
-
+}
+void DrawPlayBack(){
+     if(IsPlayBack()) DrawText("Playing", 250, 0, 30, GREEN);
 }
 
 
