@@ -43,6 +43,7 @@ int PianoSound(void)
 
 int Keypress(bool PressedKeys[Note_Count])
 {
+        int key=-1;
     for (int i = 0; i < Note_Count; i++)
     {
         PressedKeys[i] = false;
@@ -124,9 +125,9 @@ int Keypress(bool PressedKeys[Note_Count])
     }
     if(IsKeyPressed(KEY_R))
     {
-      PressedKeys[13]=true;
+      key=13;
     }
    
 
-    return -1;
+    return key;
 }

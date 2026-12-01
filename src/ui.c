@@ -17,7 +17,7 @@ static const char *noteName[12] = { "C4", "C#4", "D4", "D#4", "E4", "F4", "F#4",
 static const int isSharp[12] = { 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 1, 0 };
 static bool showHelp = false;
 static const char *helpText[4] = {
-    "R : Start / Stop recording",
+    "R : Start / Stop recording, P : Start / Stop playback",
     "A S D F G H J : White keys",
     "W E T Y U : Black keys",
     "F1 : Close this help"
