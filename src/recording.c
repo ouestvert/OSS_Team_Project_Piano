@@ -56,6 +56,10 @@ void PlayBackStart(){
     startTime = GetTime();
 }
 
+void PlayBackStop(){
+    isPlayback = false;
+    PlayBackIndex =0;
+}
 void PlayBackUpdate(void){
     if(!isPlayback) return;
 
@@ -68,7 +72,7 @@ void PlayBackUpdate(void){
         }
         PlayBackIndex++;
     }
-    if(PlayBackIndex >= noteCount && currenTime >= recordingDuration) isPlayback = false;
+    if(PlayBackIndex >= noteCount && currenTime >= recordingDuration) PlayBackStop();
 }
 bool IsRecording(void){
     

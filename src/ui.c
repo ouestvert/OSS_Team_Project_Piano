@@ -31,7 +31,8 @@ void UIInput(bool PressedKeys[Key_Count])
         else RecordingStart();
     }   
     if (PressedKeys[14]){
-        PlayBackStart();
+        if(IsPlayBack()) PlayBackStop();
+        else PlayBackStart();
     }
 
     for (int i = 0; i < Note_Count; i++) {
@@ -61,8 +62,6 @@ static void DrawNoteGrid(void)
 
 void DrawRecording(){
     if(IsRecording())  DrawText("Recording", 100 , 0, 30, RED);
-
-   
 }
 void DrawPlayBack(){
      if(IsPlayBack()) DrawText("Playing", 250, 0, 30, GREEN);
