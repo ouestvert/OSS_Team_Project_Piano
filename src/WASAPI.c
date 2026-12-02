@@ -147,7 +147,7 @@ int Calculate_CurrentBsize(){
 
 
 
-void WASAPIOutput( float* final){
+void WASAPIOutput(float* final){
     UINT32 frameCount = Calculate_CurrentBsize();
     BYTE *buffer = NULL;
    
@@ -157,4 +157,20 @@ void WASAPIOutput( float* final){
     
     
     renderClient->lpVtbl->ReleaseBuffer(renderClient, frameCount, 0);
+}
+
+
+void CloseWASAPI(){
+    if (renderClient != NULL) {
+        renderClient->lpVtbl->Release(renderClient);
+        renderClient = NULL;
+    }
+
+    if (audioClient != NULL) {
+        audioClient->lpVtbl->Stop(audioClient);
+        audioClient->lpVtbl->Release(audioClient);
+        audioClient = NULL;
+    }
+
+    bufferFrameCount = 0;
 }

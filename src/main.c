@@ -31,8 +31,7 @@ int main(void)
                 RecordingInput(i);
             }
         }
-        
-
+        Update_Output();
         BeginDrawing();
         ClearBackground(RAYWHITE);
         DrawPianoUI();
@@ -41,7 +40,7 @@ int main(void)
         
     }
 
-    
+    CloseWASAPI();
     CloseAudioDevice();
     CloseWindow();
     return 0;

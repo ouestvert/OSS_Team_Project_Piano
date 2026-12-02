@@ -6,4 +6,5 @@
 
 int ReadWav(void);
 void SumNote(uint32_t frameCount);
+void Update_Output(void);
 #endif

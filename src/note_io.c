@@ -51,75 +51,74 @@ int Keypress(bool PressedKeys[Key_Count])
     if(IsKeyPressed(KEY_A))
     {
             PressedKeys[0]=true;
-            PlaySound(Note[0]);
+           
     }
     if(IsKeyPressed(KEY_W))
     {
             PressedKeys[1]=true;
-            PlaySound(Note[1]);
+            
     }
     if(IsKeyPressed(KEY_S))
     {
             PressedKeys[2]=true;
-            PlaySound(Note[2]);
+            
     }
     if(IsKeyPressed(KEY_E))
     {
             PressedKeys[3]=true;
-            PlaySound(Note[3]);
     }
     if(IsKeyPressed(KEY_D))
     {
             PressedKeys[4]=true;
-            PlaySound(Note[4]);
+            
 
     }
     if(IsKeyPressed(KEY_F))
     {
             PressedKeys[5]=true;
-            PlaySound(Note[5]);
+            
 
     }
     if(IsKeyPressed(KEY_T))
     {
             PressedKeys[6]=true;
-            PlaySound(Note[6]);
+        
   
     }
     if(IsKeyPressed(KEY_G))
     {
             PressedKeys[7]=true;
-            PlaySound(Note[7]);
+            
  
     }
     if(IsKeyPressed(KEY_Y))
     {
             PressedKeys[8]=true;
-            PlaySound(Note[8]);
+            
 
     }
     if(IsKeyPressed(KEY_H))
     {
             PressedKeys[9]=true;
-            PlaySound(Note[9]);
+            
     
     }
     if(IsKeyPressed(KEY_U))
     {
             PressedKeys[10]=true;
-            PlaySound(Note[10]);
+            
  
     }
     if(IsKeyPressed(KEY_J))
     {
             PressedKeys[11]=true;
-            PlaySound(Note[11]);
+             
   
     }
     if(IsKeyPressed(KEY_K))
     {
             PressedKeys[12]=true;
-            PlaySound(Note[12]);
+            
 
     }
     if(IsKeyPressed(KEY_R))

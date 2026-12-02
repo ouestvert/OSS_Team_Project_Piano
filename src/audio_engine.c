@@ -3,7 +3,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <stdint.h>
-
+#include "WASAPI.h"
     
 
 
@@ -271,4 +271,10 @@ void SumNote(uint32_t frameCount){
         final[i*2 + 1] = rightmix;
 
     }
+}
+
+
+
+void Update_Output(void){
+    WASAPIOutput(final);
 }
