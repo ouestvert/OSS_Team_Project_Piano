@@ -29,7 +29,7 @@ struct Wavfile{
     int32_t SampleSize;
 } Result[13];
 
-static float final[24000];
+static float final[2112];//2112는 현재 버퍼의 사이즈의 2배
 
 
 
@@ -250,13 +250,13 @@ void UpdateInput(){
 }
 
 
-void SumNote(){
-    int32_t i=0;
-    for(i=0; i<24000/*0.5초에 요구되는 샘플 수 임시 값임*/; i++)    {
+void SumNote(uint32_t frameCount){
+    uint32_t i=0;
+    for(i=0; i<frameCount; i++)    {
         UpdateInput();
         float leftmix=0;
         float rightmix=0;
-        for(int j=0; j<12; j++){
+        for(int j=0; j<13; j++){
             NoteDelieve(j, &leftmix, &rightmix);
         }
         leftmix = leftmix*0.95f;
