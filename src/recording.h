@@ -18,6 +18,7 @@ void RecordingStart(void);
 void RecordingStop(void);
 
 void PlayBackStart(void);
+void PlayBackStop(void);
 void PlayBackUpdate(void);
 
 bool IsRecording(void);
