@@ -61,7 +61,6 @@ static void DrawNoteGrid(void)
     }
 }
 
-/* x = x0 + W/N * ts,  w = W/N * (te - ts)  (N = total recording time in seconds) */
 static void DrawNoteBar(int note, double ts, double te, double N)
 {
     if (N <= 0 || note < 0 || note > 11)
@@ -86,6 +85,50 @@ static void DrawNoteBar(int note, double ts, double te, double N)
 
     int y = RY + (11 - note) * RH;
     DrawRectangle(x, y, w, RH, BAR_COLOR);
+}
+
+static void DrawRecordedBars(void)
+{
+    int count = RecordingGetCount();
+    if (!IsPlayBack() || count <= 0)
+    {
+        return;
+    }
+
+    const NoteEvent *ev = RecordingGetEvents();
+    double N = RecordingGetTotalTime();
+    double baseTime = ev[0].time;
+    double span = N - baseTime;
+    if (span <= 0)
+    {
+        span = N;
+        baseTime = 0.0;
+    }
+    if (span <= 0)
+    {
+        return;
+    }
+
+    for (int i = 0; i < count; i++)
+    {
+        double ts = ev[i].time - baseTime;
+        double te = (ev[i].time + ev[i].duration) - baseTime;
+
+        if (i == count - 1 && ev[i].duration <= 0)
+        {
+            te = span;
+        }
+        if (ts < 0)
+        {
+            ts = 0;
+        }
+        if (te > span)
+        {
+            te = span;
+        }
+
+        DrawNoteBar(ev[i].note, ts, te, span);
+    }
 }
 
 void DrawRecording(){
