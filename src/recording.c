@@ -81,3 +81,17 @@ bool IsRecording(void){
 bool IsPlayBack(void){
     return isPlayback;
 }
+int RecordingGetCount(void)
+{
+    return noteCount;
+}
+
+const NoteEvent *RecordingGetEvents(void)
+{
+    return notes;
+}
+
+double RecordingGetTotalTime(void)
+{
+    return recordingDuration;
+}
