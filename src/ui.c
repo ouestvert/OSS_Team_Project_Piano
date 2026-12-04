@@ -6,6 +6,7 @@
 #define RY 60
 #define RW 560
 #define RH 28
+#define BAR_COLOR BLACK
 
 int CurrentKey = -1;
 
@@ -58,6 +59,33 @@ static void DrawNoteGrid(void)
         DrawRectangleLines(RX, y, RW, RH, GRAY);
         DrawText(noteName[n], RX - 50, y + (RH - 14) / 2, 14, BLACK);
     }
+}
+
+/* x = x0 + W/N * ts,  w = W/N * (te - ts)  (N = total recording time in seconds) */
+static void DrawNoteBar(int note, double ts, double te, double N)
+{
+    if (N <= 0 || note < 0 || note > 11)
+    {
+        return;
+    }
+
+    int x = RX + (int)(RW / N * ts);
+    int w = (int)(RW / N * (te - ts));
+    if (w < 2)
+    {
+        w = 2;
+    }
+    if (x + w > RX + RW)
+    {
+        w = RX + RW - x;
+    }
+    if (w <= 0)
+    {
+        return;
+    }
+
+    int y = RY + (11 - note) * RH;
+    DrawRectangle(x, y, w, RH, BAR_COLOR);
 }
 
 void DrawRecording(){
