@@ -131,7 +131,7 @@ static void DrawRecordedBars(void)
     }
 }
 
-void DrawRecording(){
+void DrawRecording(void){
     if(IsRecording())  DrawText("Recording", 100 , 0, 30, RED);
 }
 void DrawPlayBack(){
