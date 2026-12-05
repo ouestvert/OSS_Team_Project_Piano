@@ -26,11 +26,11 @@ static const char *helpText[4] = {
 
 void UIInput(bool PressedKeys[Key_Count])
 {
-   
+
     if (PressedKeys[13]) {
         if(IsRecording()) RecordingStop();
         else RecordingStart();
-    }   
+    }
     if (PressedKeys[14]){
         if(IsPlayBack()) PlayBackStop();
         else PlayBackStart();
@@ -161,6 +161,7 @@ static void DrawHelp(void)
 void DrawPianoUI(void)
 {
     DrawNoteGrid();
+    DrawRecordedBars();
 
     int startX = RX;
     int startY = 400;
