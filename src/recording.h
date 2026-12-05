@@ -25,5 +25,7 @@ bool IsRecording(void);
 bool IsPlayBack(void);
 
 int RecordingGetCount(void);
+const NoteEvent *RecordingGetNotes(void);
+double RecordingGetDuration(void);
 
 #endif

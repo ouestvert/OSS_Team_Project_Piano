@@ -19,6 +19,7 @@ void RecordingStart(void){
     isRecording = true;
     isPlayback = false;
     noteCount = 0;
+    recordingDuration = 0.0;
     startTime = GetTime();
 }
 
@@ -32,7 +33,7 @@ void RecordingInput(int key)
     
     if(!isRecording) return;
     if(noteCount >= MAX_NOTE) return;
-    if(key < 0 || key > Note_Count) return;
+    if(key < 0 || key >= Note_Count) return;
     double currentTime = GetTime()- startTime;
 
     notes[noteCount].note =key;
@@ -80,4 +81,16 @@ bool IsRecording(void){
 }
 bool IsPlayBack(void){
     return isPlayback;
+}
+
+int RecordingGetCount(void){
+    return noteCount;
+}
+
+const NoteEvent *RecordingGetNotes(void){
+    return notes;
+}
+
+double RecordingGetDuration(void){
+    return recordingDuration;
 }
