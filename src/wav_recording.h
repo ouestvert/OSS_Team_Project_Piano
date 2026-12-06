@@ -4,5 +4,6 @@
 #include <stdbool.h>
 
 bool SaveRecordingWav(const char*flieName);
+bool SaveRecordingWithUniqueName(void);
 
 #endif 

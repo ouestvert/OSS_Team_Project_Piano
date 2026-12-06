@@ -14,6 +14,8 @@ typedef struct {
 } NoteEvent;
 
 void RecordingInput(int key);
+void RecordingRelease(int key);
+
 void RecordingStart(void);
 void RecordingStop(void);
 

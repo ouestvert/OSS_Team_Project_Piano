@@ -14,6 +14,7 @@ static int noteCount =0;
 static double startTime = 0.0;
 static double recordingDuration = 0.0;
 static NoteEvent notes[MAX_NOTE];
+static int activeEvent[MAX_NOTE];
 
 void RecordingStart(void){
     isRecording = true;
@@ -21,11 +22,25 @@ void RecordingStart(void){
     noteCount = 0;
     recordingDuration = 0.0;
     startTime = GetTime();
+
+    for(int i = 0; i < Note_Count;i++){
+        activeEvent[i] = -1;
+    }
 }
 
 void RecordingStop(void){
-    isRecording = false;
+    if(!isRecording) return;
+
     recordingDuration = GetTime()- startTime;
+
+    for(int i = 0; i < Note_Count; i++){
+        if(activeEvent[i] != -1){
+            int index = activeEvent[i];
+            notes[index].duration = (float)(recordingDuration - notes[index].time);
+            activeEvent[i] = -1;
+        }
+    }
+    isRecording = false;
 }
 void RecordingInput(int key)
 {
@@ -34,6 +49,8 @@ void RecordingInput(int key)
     if(!isRecording) return;
     if(noteCount >= MAX_NOTE) return;
     if(key < 0 || key >= Note_Count) return;
+    if (activeEvent[key] != -1) return;
+
     double currentTime = GetTime()- startTime;
 
     notes[noteCount].note =key;
@@ -46,6 +63,22 @@ void RecordingInput(int key)
     }
     noteCount++;
 }
+
+void RecordingRelease(int key){
+    if(!isRecording) return;
+    if(key < 0 || key >= Note_Count) return;
+
+    int eventIndex = activeEvent[key];
+
+    if(eventIndex == -1) return;
+
+    double currentime = GetTime()-startTime;
+
+    notes[eventIndex].duration = (float)(currentime- notes[eventIndex].time);
+
+    activeEvent[key] = -1;
+}
+
 void PlayBackStart(){
      if(noteCount <= 0) return;
 

@@ -19,6 +19,7 @@ add_executable(piano
     src/note_io.c
     src/audio_engine.c
     src/WASAPI.c
+    src/wav_recording.c
 )
 target_compile_features(piano PRIVATE c_std_11)
 target_link_libraries(piano PRIVATE raylib)

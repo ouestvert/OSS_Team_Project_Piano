@@ -4,6 +4,7 @@
 #include "recording.h"
 #include "audio_engine.h"
 #include "WASAPI.h"
+#include "wav_recording.h"
 int main(void)
 {
     InitWindow(1000, 600, "Team Piano - raylib Test");
@@ -31,7 +32,6 @@ int main(void)
                 RecordingInput(i);
             }
         }
-        
 
         BeginDrawing();
         ClearBackground(RAYWHITE);
