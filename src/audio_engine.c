@@ -3,7 +3,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <stdint.h>
-
+#include "WASAPI.h"
     
 
 
@@ -29,7 +29,7 @@ struct Wavfile{
     int32_t SampleSize;
 } Result[13];
 
-static float final[24000];
+static float final[2112];//2112는 현재 버퍼의 사이즈의 2배
 
 
 
@@ -219,15 +219,29 @@ int ReadWav(){
 
 
 int32_t notePos[13] = {0};
+int32_t Relsease_Moment[13] = {0};
 //임시 키 
 int keys[13] = {KEY_A, KEY_W, KEY_S, KEY_E, KEY_D, KEY_F, KEY_T, KEY_G, KEY_Y, KEY_H, KEY_U, KEY_J, KEY_K};
+bool ReleasedKeys[13] = {false};
 
 void NoteDelieve(int i, float* left, float* right){
 
-    if (IsKeyDown(keys[i]) && notePos[i] < Result[i].SampleSize/2) {
+    
+    
+    
+    if (IsKeyDown(keys[i]) && notePos[i] < Result[i].SampleSize/2&&!ReleasedKeys[i]) {
         int32_t TransPos = notePos[i]*2;
         *left += Result[i].Samples[TransPos];
         *right += Result[i].Samples[TransPos + 1];
+        notePos[i]++;
+    }
+    else if(!IsKeyDown(keys[i])&&notePos[i]>0&&notePos[i]<Result[i].SampleSize/2&&ReleasedKeys[i]){
+        float Dg = 1.0f/(Result[i].SampleSize/2-Relsease_Moment[i]);
+        int32_t TransPos = notePos[i]*2;
+        
+        
+        *left += Result[i].Samples[TransPos]*(1.0f-Dg*(notePos[i]-Relsease_Moment[i]));
+        *right += Result[i].Samples[TransPos + 1]*(1.0f-Dg*(notePos[i]-Relsease_Moment[i]));
         notePos[i]++;
     }
     else {
@@ -237,26 +251,35 @@ void NoteDelieve(int i, float* left, float* right){
     
 }
 
-void UpdateInput(){
-    
-    int i = 0;
-    
-    for(i=0; i<12; i++){
-        if(IsKeyReleased(keys[i])){
-            
-            notePos[i]=0;
+
+void UpdateInput(void)
+{
+    for (int j = 0; j < 13; j++) {
+        if (IsKeyPressed(keys[j])) {
+            ReleasedKeys[j] = false;
+            notePos[j] = 0;
+            Relsease_Moment[j] = 0;
+        }
+
+        if (IsKeyReleased(keys[j])) {
+            ReleasedKeys[j] = true;
+            Relsease_Moment[j] = notePos[j];
         }
     }
 }
 
 
-void SumNote(){
-    int32_t i=0;
-    for(i=0; i<24000/*0.5초에 요구되는 샘플 수 임시 값임*/; i++)    {
-        UpdateInput();
+
+void SumNote(uint32_t frameCount){
+    uint32_t i=0;
+    
+    UpdateInput();
+    
+    for(i=0; i<frameCount; i++)    {
+        
         float leftmix=0;
         float rightmix=0;
-        for(int j=0; j<12; j++){
+        for(int j=0; j<13; j++){
             NoteDelieve(j, &leftmix, &rightmix);
         }
         leftmix = leftmix*0.95f;
@@ -271,4 +294,10 @@ void SumNote(){
         final[i*2 + 1] = rightmix;
 
     }
+}
+
+
+
+void Update_Output(void){
+    WASAPIOutput(final);
 }
