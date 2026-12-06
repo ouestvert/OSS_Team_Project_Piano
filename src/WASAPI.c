@@ -3,6 +3,8 @@
 #include <audioclient.h>
 #include <stdio.h>
 
+#include "audio_engine.h"
+
 static const CLSID WASAPI_CLSID_MMDeviceEnumerator =
     {0xbcde0395, 0xe52f, 0x467c, {0x8e, 0x3d, 0xc4, 0x57, 0x92, 0x91, 0x69, 0x2e}};
 
@@ -14,6 +16,7 @@ static const IID WASAPI_IID_IAudioClient =
 
 static const IID WASAPI_IID_IAudioRenderClient =
     {0xf294acfc, 0x3146, 0x4483, {0xa7, 0xbf, 0xad, 0xdc, 0xa7, 0xc2, 0x60, 0xe2}};
+
 
 
 IMMDevice* SetOutPutDevice(){
@@ -120,3 +123,46 @@ void WASAPIStartOutPut(IMMDevice *device){
     printf("WASAPI started successfully\n");
 }
   
+int Calculate_CurrentBsize(){
+    UINT32 currentPadding = 0;
+    HRESULT hr = audioClient->lpVtbl->GetCurrentPadding(audioClient, &currentPadding);
+    if(FAILED(hr)){
+        printf("Error: GetCurrentPadding failed\n");
+        return -1;
+    }
+
+
+    UINT32 currentBufferSize = bufferFrameCount - currentPadding;
+    return currentBufferSize;
+
+}
+
+
+
+void WASAPIOutput(float* final){
+    UINT32 frameCount = Calculate_CurrentBsize();
+    BYTE *buffer = NULL;
+   
+    HRESULT hr = renderClient->lpVtbl->GetBuffer(renderClient, frameCount, &buffer);
+    SumNote(frameCount);
+    memcpy(buffer, final, frameCount * sizeof(float) * 2);
+    
+    
+    renderClient->lpVtbl->ReleaseBuffer(renderClient, frameCount, 0);
+}
+
+
+void CloseWASAPI(){
+    if (renderClient != NULL) {
+        renderClient->lpVtbl->Release(renderClient);
+        renderClient = NULL;
+    }
+
+    if (audioClient != NULL) {
+        audioClient->lpVtbl->Stop(audioClient);
+        audioClient->lpVtbl->Release(audioClient);
+        audioClient = NULL;
+    }
+
+    bufferFrameCount = 0;
+}

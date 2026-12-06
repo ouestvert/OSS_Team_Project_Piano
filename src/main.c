@@ -49,7 +49,7 @@ int main(void)
         
     }
 
-    
+    CloseWASAPI();
     CloseAudioDevice();
     CloseWindow();
     return 0;
