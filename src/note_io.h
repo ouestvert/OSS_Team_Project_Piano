@@ -9,7 +9,7 @@
 
 extern Sound Note[Note_Count];
 extern char NotePaths[Note_Count][50];
-
+void KeyRelease(bool ReleasedKeys[Note_Count]);
 
 int PianoSound(void);
 int Keypress(bool PressedKeys[Note_Count]);

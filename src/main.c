@@ -16,12 +16,14 @@ int main(void)
     ReadWav();
     WASAPIStartOutPut(SetOutPutDevice());
     bool PressedKeys[Key_Count]={false};
+    bool ReleasedKeys[Note_Count] = {false};
 
     while (!WindowShouldClose()) 
     {   
        
 
         int key = Keypress(PressedKeys);
+        KeyRelease(ReleasedKeys);
        
         
         UIInput(PressedKeys);
@@ -31,6 +33,10 @@ int main(void)
             {
                 RecordingInput(i);
             }
+            if(ReleasedKeys[i]){
+                RecordingRelease(i);
+            }
+
         }
 
         BeginDrawing();

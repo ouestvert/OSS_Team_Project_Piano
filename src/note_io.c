@@ -133,3 +133,10 @@ int Keypress(bool PressedKeys[Key_Count])
 
         return -1;
 }
+
+void KeyRelease(bool ReleasedKeys[Note_Count]){
+        const int pianoKeys[Note_Count] ={KEY_A,KEY_W,KEY_S,KEY_E,KEY_D,KEY_F,KEY_T,KEY_G,KEY_Y,KEY_H,KEY_U,KEY_J,KEY_K};
+        for(int i = 0; i <Note_Count; i++){
+                ReleasedKeys[i] = IsKeyReleased(pianoKeys[i]);
+        }
+}

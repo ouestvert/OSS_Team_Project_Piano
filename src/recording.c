@@ -52,15 +52,13 @@ void RecordingInput(int key)
     if (activeEvent[key] != -1) return;
 
     double currentTime = GetTime()- startTime;
+    int index = noteCount;
 
-    notes[noteCount].note =key;
-    notes[noteCount].time = currentTime;
-    notes[noteCount].duration = 0.0;
+    notes[index].note =key;
+    notes[index].time = currentTime;
+    notes[index].duration = 0.0;
 
-    if(noteCount > 0){
-        notes[noteCount-1].duration = currentTime - notes[noteCount-1].time;
-
-    }
+    activeEvent[key] = index;
     noteCount++;
 }
 
