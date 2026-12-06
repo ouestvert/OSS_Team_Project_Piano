@@ -36,6 +36,14 @@ void UIInput(bool PressedKeys[Key_Count])
         if (IsPlayBack()) PlayBackStop();
         else PlayBackStart();
     }
+    if (IsPlayBack()) {
+        for (int i = 0; i < Note_Count; i++) {
+            PressedKeys[i] = false;
+            pressedUntil[i] = 0.0;
+        }
+    return;
+    }
+
     if (PressedKeys[15]) {
         if (!IsRecording() && !IsPlayBack() && RecordingGetCount() > 0) {
             if (SaveRecordingWithUniqueName()) TraceLog(LOG_INFO, "WAV exported succsessfully");

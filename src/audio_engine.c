@@ -275,7 +275,17 @@ void SumNote(uint32_t frameCount){
     uint32_t i=0;
     
     UpdateInput();
-    
+    if (IsPlayBack()) {
+        for (int i = 0; i <13; i++) {
+        notePos[i] = 0;
+        Relsease_Moment[i] = 0;
+        ReleasedKeys[i] = true;
+        }
+
+        memset(final, 0, sizeof final);
+        return;
+    }
+
     for(i=0; i<frameCount; i++)    {
         
         float leftmix=0;
