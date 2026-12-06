@@ -14,6 +14,8 @@ typedef struct {
 } NoteEvent;
 
 void RecordingInput(int key);
+void RecordingRelease(int key);
+
 void RecordingStart(void);
 void RecordingStop(void);
 
@@ -25,6 +27,10 @@ bool IsRecording(void);
 bool IsPlayBack(void);
 
 int RecordingGetCount(void);
+
+const NoteEvent*RecordingGetNotes(void);
+double RecordingGetDuration(void);
+
 const NoteEvent *RecordingGetEvents(void);
 double RecordingGetTotalTime(void);
 

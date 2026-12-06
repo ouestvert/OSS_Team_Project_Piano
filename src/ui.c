@@ -2,6 +2,7 @@
 #include "ui.h"
 #include "recording.h"
 #include "note_io.h"
+#include "wav_recording.h"
 #define RX 220
 #define RY 60
 #define RW 560
@@ -35,6 +36,14 @@ void UIInput(bool PressedKeys[Key_Count])
         if(IsPlayBack()) PlayBackStop();
         else PlayBackStart();
     }
+       if(PressedKeys[15]){
+            if(!IsRecording() && !IsPlayBack() && RecordingGetCount() > 0){
+                if(SaveRecordingWithUniqueName()) TraceLog(LOG_INFO, "WAV exported succsessfully");
+                else TraceLog(LOG_ERROR, "WAV export failes!");
+            }
+            else TraceLog(LOG_WARNING, "Stop recording and playback before saving!");
+        }
+
 
     for (int i = 0; i < Note_Count; i++) {
         if (PressedKeys[i]) {
