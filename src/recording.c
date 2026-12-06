@@ -115,15 +115,27 @@ bool IsRecording(void){
 bool IsPlayBack(void){
     return isPlayback;
 }
-
-int RecordingGetCount(void){
+int RecordingGetCount(void)
+{
     return noteCount;
 }
 
-const NoteEvent *RecordingGetNotes(void){
+const NoteEvent *RecordingGetNotes(void)
+{
     return notes;
 }
 
-double RecordingGetDuration(void){
+double RecordingGetDuration(void)
+{
+    return recordingDuration;
+}
+
+const NoteEvent *RecordingGetEvents(void)
+{
+    return notes;
+}
+
+double RecordingGetTotalTime(void)
+{
     return recordingDuration;
 }
