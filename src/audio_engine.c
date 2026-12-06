@@ -237,9 +237,10 @@ void NoteDelieve(int i, float* left, float* right){
     }
     else if(!IsKeyDown(keys[i])&&notePos[i]>0&&notePos[i]<Result[i].SampleSize/2&&ReleasedKeys[i]){
         float Dg = 1.0f/(Result[i].SampleSize/2-Relsease_Moment[i]);
+        Dg *= 1.5f-0.5f*Dg*(notePos[i]-Relsease_Moment[i]);
+
         int32_t TransPos = notePos[i]*2;
-        
-        
+
         *left += Result[i].Samples[TransPos]*(1.0f-Dg*(notePos[i]-Relsease_Moment[i]));
         *right += Result[i].Samples[TransPos + 1]*(1.0f-Dg*(notePos[i]-Relsease_Moment[i]));
         notePos[i]++;
