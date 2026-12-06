@@ -6,5 +6,5 @@
 void DrawPianoUI(void);
 void UIInput(bool PressedKeys[Key_Count]);
 void DrawRecording(void);
-
+void DrawPlayBack(void);
 #endif
