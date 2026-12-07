@@ -18,8 +18,7 @@ int main(void)
     bool PressedKeys[Key_Count]={false};
     bool ReleasedKeys[Note_Count] = {false};
 
-    while (!WindowShouldClose()) 
-    {   
+    
        
 
     while (!WindowShouldClose())

@@ -4,7 +4,7 @@
 #include <string.h>
 #include <stdint.h>
 #include "WASAPI.h"
-    
+#include "recording.h"
 
 
 
