@@ -18,32 +18,39 @@ static const char *whiteName[7] = { "C", "D", "E", "F", "G", "A", "B" };
 static const char *noteName[12] = { "C4", "C#4", "D4", "D#4", "E4", "F4", "F#4", "G4", "G#4", "A4", "A#4", "B4" };
 static const int isSharp[12] = { 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 1, 0 };
 static bool showHelp = false;
-static const char *helpText[4] = {
+static const char *helpText[5] = {
     "R : Start / Stop recording, P : Start / Stop playback",
     "A S D F G H J : White keys",
     "W E T Y U : Black keys",
-    "F1 : Close this help"
+    "F1 : Close this help",
+    "V: Export recording to WAV file"
 };
 
 void UIInput(bool PressedKeys[Key_Count])
 {
-
     if (PressedKeys[13]) {
-        if(IsRecording()) RecordingStop();
+        if (IsRecording()) RecordingStop();
         else RecordingStart();
     }
-    if (PressedKeys[14]){
-        if(IsPlayBack()) PlayBackStop();
+    if (PressedKeys[14]) {
+        if (IsPlayBack()) PlayBackStop();
         else PlayBackStart();
     }
-       if(PressedKeys[15]){
-            if(!IsRecording() && !IsPlayBack() && RecordingGetCount() > 0){
-                if(SaveRecordingWithUniqueName()) TraceLog(LOG_INFO, "WAV exported succsessfully");
-                else TraceLog(LOG_ERROR, "WAV export failes!");
-            }
-            else TraceLog(LOG_WARNING, "Stop recording and playback before saving!");
+    if (IsPlayBack()) {
+        for (int i = 0; i < Note_Count; i++) {
+            PressedKeys[i] = false;
+            pressedUntil[i] = 0.0;
         }
+    return;
+    }
 
+    if (PressedKeys[15]) {
+        if (!IsRecording() && !IsPlayBack() && RecordingGetCount() > 0) {
+            if (SaveRecordingWithUniqueName()) TraceLog(LOG_INFO, "WAV exported succsessfully");
+            else TraceLog(LOG_ERROR, "WAV export failes!");
+        }
+        else TraceLog(LOG_WARNING, "Stop recording and playback before saving!");
+    }
 
     for (int i = 0; i < Note_Count; i++) {
         if (PressedKeys[i]) {
@@ -99,7 +106,7 @@ static void DrawNoteBar(int note, double ts, double te, double N)
 static void DrawRecordedBars(void)
 {
     int count = RecordingGetCount();
-    if (!IsPlayBack() || count <= 0)
+    if (IsRecording() || count <= 0)
     {
         return;
     }
@@ -140,11 +147,14 @@ static void DrawRecordedBars(void)
     }
 }
 
-void DrawRecording(void){
-    if(IsRecording())  DrawText("Recording", 100 , 0, 30, RED);
+void DrawRecording(void)
+{
+    if (IsRecording()) DrawText("Recording", 100, 0, 30, RED);
 }
-void DrawPlayBack(){
-     if(IsPlayBack()) DrawText("Playing", 250, 0, 30, GREEN);
+
+void DrawPlayBack(void)
+{
+    if (IsPlayBack()) DrawText("Playing", 250, 0, 30, GREEN);
 }
 
 static void DrawHelp(void)
@@ -161,7 +171,7 @@ static void DrawHelp(void)
 
     DrawRectangle(0, 0, GetScreenWidth(), GetScreenHeight(), WHITE);
     DrawText("Help", 100, 80, 40, BLACK);
-    for (int i = 0; i < 4; i++)
+    for (int i = 0; i < 5; i++)
     {
         DrawText(helpText[i], 100, 160 + i * 50, 28, BLACK);
     }

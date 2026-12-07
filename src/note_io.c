@@ -1,5 +1,6 @@
 #include "raylib.h"
 #include "note_io.h"
+#include "recording.h"
 #define Note_Count 13
 #define Key_Count (Note_Count+3)
 char NotePaths[Note_Count][50];

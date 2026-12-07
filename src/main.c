@@ -5,11 +5,11 @@
 #include "audio_engine.h"
 #include "WASAPI.h"
 #include "wav_recording.h"
+
 int main(void)
 {
     InitWindow(1000, 600, "Team Piano - raylib Test");
     SetTargetFPS(60);
-    
 
     InitAudioDevice();
     PianoSound();
@@ -22,6 +22,8 @@ int main(void)
     {   
        
 
+    while (!WindowShouldClose())
+    {
         int key = Keypress(PressedKeys);
         KeyRelease(ReleasedKeys);
        
@@ -39,6 +41,8 @@ int main(void)
 
         }
 
+        Update_Output();
+
         BeginDrawing();
         ClearBackground(RAYWHITE);
         DrawPianoUI();
@@ -46,7 +50,6 @@ int main(void)
         DrawPlayBack();
         PlayBackUpdate();
         EndDrawing();
-        
     }
 
     CloseWASAPI();
