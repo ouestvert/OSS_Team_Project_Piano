@@ -15,12 +15,19 @@ int main(void)
     PianoSound();
     ReadWav();
     WASAPIStartOutPut(SetOutPutDevice());
-    bool PressedKeys[Key_Count] = { false };
+    bool PressedKeys[Key_Count]={false};
+    bool ReleasedKeys[Note_Count] = {false};
+
+    while (!WindowShouldClose()) 
+    {   
+       
 
     while (!WindowShouldClose())
     {
         int key = Keypress(PressedKeys);
-
+        KeyRelease(ReleasedKeys);
+       
+        
         UIInput(PressedKeys);
         for (int i = 0; i < Note_Count; i++)
         {
@@ -28,6 +35,10 @@ int main(void)
             {
                 RecordingInput(i);
             }
+            if(ReleasedKeys[i]){
+                RecordingRelease(i);
+            }
+
         }
 
         Update_Output();
